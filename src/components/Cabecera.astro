@@ -18,6 +18,10 @@ const actual = (href: string) => (ruta === href || (href !== '/' && ruta.startsW
     <div class="cabecera__acciones">
       <a class="cabecera__tel" href={`tel:${sitio.telefono}`}>{sitio.telefonoVisible}</a>
       <a class="btn btn--peq cabecera__prueba" href="/prueba/">Probar una moto</a>
+      <button class="tema" type="button" aria-label="Cambiar a modo oscuro">
+        <svg class="tema__luna" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="tema__sol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir el menú"><span></span></button>
     </div>
   </div>
@@ -32,6 +36,25 @@ const actual = (href: string) => (ruta === href || (href !== '/' && ruta.startsW
 </header>
 
 <script>
+  const raiz = document.documentElement;
+  const botonTema = document.querySelector<HTMLButtonElement>('.tema');
+  const sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+  const esOscuro = () => (raiz.dataset.tema ? raiz.dataset.tema === 'oscuro' : sistemaOscuro.matches);
+  function pintarBoton() {
+    const oscuro = esOscuro();
+    botonTema?.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    raiz.dataset.esOscuro = String(oscuro);
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => { m.content = oscuro ? '#1b2125' : '#f7f8f6'; m.removeAttribute('media'); });
+  }
+  botonTema?.addEventListener('click', () => {
+    const siguiente = esOscuro() ? 'claro' : 'oscuro';
+    raiz.dataset.tema = siguiente;
+    // Se recuerda la elección solo porque el visitante la ha pedido con el botón.
+    try { localStorage.setItem('tema', siguiente); } catch { /* sin almacenamiento: vale solo en esta visita */ }
+    pintarBoton();
+  });
+  pintarBoton();
+
   const boton = document.querySelector<HTMLButtonElement>('.burger');
   const menu = document.getElementById('menu-movil');
   boton?.addEventListener('click', () => {

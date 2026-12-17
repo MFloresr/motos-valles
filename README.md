@@ -61,4 +61,4 @@ Proceden de Wikimedia Commons (CC0, CC BY, CC BY-SA 4.0 y CC BY 2.0), con el aut
 
 ## Calidad
 
-Probada con axe-core (WCAG 2.2 A y AA y buenas prácticas): sin violaciones en las 30 páginas, en ordenador y móvil. La web no pone cookies, no guarda nada en el navegador y no contacta con dominios externos. Tipografías alojadas en la propia web.
+Probada con axe-core (WCAG 2.2 A y AA y buenas prácticas): sin violaciones en las 30 páginas, en ordenador y móvil. La web no pone cookies, solo guarda en el navegador el modo claro/oscuro si el visitante lo elige con el botón (clave `tema`, sin cookies) y no contacta con dominios externos. Tipografías alojadas en la propia web.
