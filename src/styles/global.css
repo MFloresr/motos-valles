@@ -126,10 +126,23 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .burger { width: 48px; height: 48px; display: grid; place-items: center; background: transparent; border: 2px solid var(--texto); border-radius: var(--radio); cursor: pointer; }
 .burger span, .burger span::before, .burger span::after { display: block; width: 22px; height: 2.5px; background: var(--texto); position: relative; content: ''; }
 .tema { width: 48px; height: 48px; display: grid; place-items: center; background: transparent; color: var(--texto); border: 2px solid var(--texto); border-radius: var(--radio); cursor: pointer; }
-.tema:hover { background: var(--texto); color: var(--hormigon); }
-.tema__sol { display: none; }
-:root[data-es-oscuro='true'] .tema__sol { display: block; }
-:root[data-es-oscuro='true'] .tema__luna { display: none; }
+.tema:hover { background: var(--texto); color: var(--hormigon); --tema-acento: var(--hormigon); }
+.tema { --tema-acento: light-dark(#cf3520, #ff7a63); }
+
+.tema svg { width: 28px; height: 28px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: filter .4s; }
+.tema svg * { transform-box: view-box; }
+.tema .d, .tema .n { transition: opacity .35s ease, transform .55s cubic-bezier(.3,1.5,.5,1); }
+:root[data-es-oscuro='true'] .tema .d { opacity: 0; }
+:root:not([data-es-oscuro='true']) .tema .n { opacity: 0; }
+.tema--pop svg { animation: tema-pop .55s cubic-bezier(.3,1.5,.5,1); }
+@keyframes tema-pop { 0% { transform: scale(.7) rotate(-14deg); } 60% { transform: scale(1.12) rotate(5deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tema svg, .tema svg * { transition: none !important; animation: none !important; } }
+
+.tema .lente { fill: transparent; transition: fill .4s, stroke .4s; }
+:root[data-es-oscuro='true'] .tema .lente { fill: var(--tema-acento); stroke: var(--tema-acento); }
+:root[data-es-oscuro='true'] .tema svg { filter: drop-shadow(0 0 3px var(--tema-acento)); }
+.tema .rayos { transform-origin: 16px 17px; transform: scale(.7); }
+:root[data-es-oscuro='true'] .tema .rayos { transform: scale(1); }
 .burger span::before { position: absolute; top: -7px; }
 .burger span::after { position: absolute; top: 7px; }
 .menu-movil { display: none; border-top: 1px solid var(--linea); background: var(--tiza); }
